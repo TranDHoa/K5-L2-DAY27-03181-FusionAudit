@@ -1,1 +1,16 @@
 seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,chua_kiem,0,0,,Hold,Chưa có bằng chứng trực tiếp camera này; kiểm lại hình chiếu và Track 3 sau sửa nhãn (tăng 25% frame 10–19).
+sequence_01,cam03,8,chua_kiem,1,0,SNS,Rework,Hiệu chuẩn cam03 frame 8–19 (1.10°); kiểm residual xe đỗ/xe chạy và Track 3 sau xử lý nhãn.
+sequence_01,cam05,,chua_kiem,0,0,,Hold,Chưa có bằng chứng trực tiếp; kiểm hình chiếu và Track 3 sau xử lý size drift 25%.
+sequence_02,cam01,,chua_kiem,0,0,,Hold,0 cờ tự động nhưng chưa có mẫu xác minh camera; kiểm hình chiếu và nghi vấn overlap.
+sequence_02,cam03,,chua_kiem,0,0,,Hold,Frame 10 hình chiếu khớp; cần xác định 2 ID và kiểm giao nhau 3D trước quyết định Release.
+sequence_02,cam05,,chua_kiem,0,0,,Hold,0 cờ tự động nhưng chưa kiểm camera này; xác minh hình chiếu và phạm vi nghi vấn overlap.
+sequence_03,cam01,,chua_kiem,1,0,LBL,Rework,Sửa hướng Track 2 (180°) frame 6–9; xử lý ID 4/6 frame 11–12 (84 m/s) ở nhãn 3D; kiểm lại hình chiếu và nhận dạng.
+sequence_03,cam03,,chua_kiem,3,0,LBL,Rework,Sửa yaw Track 2 frame 6–9 và ID 4/6 frame 11–12; kiểm lại tính liên tục và vật thể tương ứng (có góc nhìn thiếu bằng chứng).
+sequence_03,cam05,,chua_kiem,0,0,PRC,Hold,"Cờ moving_only 9.7 px > 6 px đã được đánh dấu đúng nhưng thiếu log cam05; đo riêng residual xe đỗ/chạy frame 0–9, kiểm timestamp; rà soát nhãn 3D lỗi."
+sequence_04,cam01,,chua_kiem,2,0,LBL,Rework,Sửa Track 5 dài 9.50 m; xác minh/xóa Track 90 nếu đúng hộp ma (dưới 10 điểm frame 4–11); kiểm lại hình chiếu.
+sequence_04,cam03,,chua_kiem,0,0,,Hold,Chưa kiểm trực tiếp camera; kiểm hình chiếu sau khi xử lý Track 5 và Track 90.
+sequence_04,cam05,,chua_kiem,2,0,LBL,Rework,Sửa Track 5 (9.50 m) và xử lý Track 90 thiếu hỗ trợ; kiểm lại vật thể và hình chiếu.
+sequence_05,cam01,12,chua_kiem,1,0,SNS,Rework,Hiệu chuẩn cam01 frame 12–19 (0.75°); sửa ID 3/8 frame 14–15 (95/91 m/s) trên nhãn 3D; kiểm lại projection và ID.
+sequence_05,cam03,,chua_kiem,0,0,,Hold,Chưa kiểm trực tiếp; kiểm camera sau sửa ID 3/8 frame 14–15.
+sequence_05,cam05,,chua_kiem,0,0,,Hold,Chưa kiểm trực tiếp; kiểm camera sau sửa ID 3/8 frame 14–15.

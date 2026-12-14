@@ -1,4 +1,3 @@
-
 seq,frame,track_id,cam,reviewer,reason,finding
 sequence_03,5,2,cam01,P2,Review hướng cuboid của track ID 2 tại frame 5 để làm mốc so sánh yaw với frame 6.,Hướng cuboid đúng; các frame trước đó của ID 2 nhất quán với frame 5.
 sequence_03,5,2,cam03,P2,Review hướng cuboid của track ID 2 tại frame 5 để làm mốc so sánh yaw với frame 6.,Hướng cuboid đúng; các frame trước đó của ID 2 nhất quán với frame 5.
@@ -20,5 +19,8 @@ sequence_01,7,,cam03,P1,calib_before,Hình chiếu cuboid khớp với vật th�
 sequence_01,8,,cam03,P1,calib_after,Hình chiếu cuboid bắt đầu lệch khỏi vật thể.
 sequence_01,9,3,,P1,size_drift_before,Cuboid Track 3 có kích thước bình thường.
 sequence_01,10,3,,P1,size_drift_after,Cuboid Track 3 to lên bất thường so với frame 9.
-sequence_02,10,,,P1,negative_check,"Hình chiếu trên camera đúng vị trí; nghi vấn hai cuboid chồng nhau trong LiDAR, chưa xác minh giao nhau thực tế."
-
+sequence_02,10,,cam03,P1,negative_check,"Hình chiếu trên camera đúng vị trí; nghi vấn hai cuboid chồng nhau trong LiDAR, chưa xác minh giao nhau thực tế."
+sequence_05,11,,cam01,P1,calib_before,Hình chiếu khớp với xe; cần bổ sung ID xe thực tế đã quan sát.
+sequence_05,12,,cam01,P1,calib_after,Hình chiếu bắt đầu lệch khỏi xe; cần bổ sung ID xe thực tế đã quan sát.
+sequence_05,14,3,cam01,P1,implied_speed_before,Hình chiếu của Track 3 và Track 8 bị lệch; quan sát cùng ảnh.
+sequence_05,15,8,,P1,id_swap_after,Track 3 và Track 8 chuyển sang xe khác; cần xác nhận camera đã mở.
