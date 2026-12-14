@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
+- Tên nhóm (mã nhóm): 03181
+- Lớp / Level: L2
 - Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Repo nhóm: `https://github.com/TranDHoa/K5-L2-DAY27-03181-FusionAudit.git`
 
 ## Thành viên
 
@@ -13,10 +13,8 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+| 1 | Trần Đức Hòa | 2A202603181 | hoa06090204@gmail.com | P1 | Trưởng guideline kiêm người chạy lệnh: phân tích Track Health, chốt thresholds.yaml, chạy QC tự động, xác minh sequence 01–02, khóa ngưỡng và chạy Holdout, tích hợp kết quả GitHub. |
+| 2 | Vũ Thị Thu Huyền | 2A202603115 | 26ai.huyenvtt@vinuni.edu.vn | P2 | Trưởng nhật ký kiêm trưởng QC: xác minh sequence 03–04, quản lý audit_log.csv và ngân sách 30 lượt mở ảnh, phân tích nguyên nhân lỗi, xác minh Holdout, hoàn thiện qc6.csv và decision.md. |
 
 *(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
 
@@ -24,9 +22,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 
+- Xe chạy track: 
+- Nhân chứng đang bất đồng (nếu có): 
 
 ## Cá nhân
 

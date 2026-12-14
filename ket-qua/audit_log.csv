@@ -1,4 +1,5 @@
-﻿seq,frame,track_id,cam,reviewer,reason,finding
+
+seq,frame,track_id,cam,reviewer,reason,finding
 sequence_03,5,2,cam01,P2,Review hướng cuboid của track ID 2 tại frame 5 để làm mốc so sánh yaw với frame 6.,Hướng cuboid đúng; các frame trước đó của ID 2 nhất quán với frame 5.
 sequence_03,5,2,cam03,P2,Review hướng cuboid của track ID 2 tại frame 5 để làm mốc so sánh yaw với frame 6.,Hướng cuboid đúng; các frame trước đó của ID 2 nhất quán với frame 5.
 sequence_03,6,2,cam01,P2,Kiểm tra thay đổi hướng cuboid của track ID 2 so với frame 5.,Frame 6 đảo hướng đột ngột so với các frame 1-5; nghi vấn yaw flip.
@@ -15,3 +16,9 @@ sequence_04,4,90,cam01,P2,Kiểm tra điểm LiDAR và vật thể thật bên t
 sequence_04,4,90,cam05,P2,Kiểm tra điểm LiDAR và vật thể thật bên trong cuboid track ID 90 tại frame 4.,Không có điểm LiDAR bên trong và không thấy vật thể; cuboid bao quanh vùng trống.
 sequence_04,8,90,cam01,P2,Kiểm tra lại hỗ trợ LiDAR và vật thể của track ID 90 tại frame 8.,Không có vật thể thật hoặc điểm LiDAR; tình trạng tương tự frame 4.
 sequence_04,8,90,cam05,P2,Kiểm tra lại hỗ trợ LiDAR và vật thể của track ID 90 tại frame 8.,Không có vật thể thật hoặc điểm LiDAR; tình trạng tương tự frame 4.
+sequence_01,7,,cam03,P1,calib_before,Hình chiếu cuboid khớp với vật thể.
+sequence_01,8,,cam03,P1,calib_after,Hình chiếu cuboid bắt đầu lệch khỏi vật thể.
+sequence_01,9,3,,P1,size_drift_before,Cuboid Track 3 có kích thước bình thường.
+sequence_01,10,3,,P1,size_drift_after,Cuboid Track 3 to lên bất thường so với frame 9.
+sequence_02,10,,,P1,negative_check,"Hình chiếu trên camera đúng vị trí; nghi vấn hai cuboid chồng nhau trong LiDAR, chưa xác minh giao nhau thực tế."
+
