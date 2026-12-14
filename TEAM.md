@@ -1,37 +1,79 @@
-# Team · Day 27
+# Team · Day 27 — Fusion Audit
 
-## Thông tin nhóm
+## 1. Thông tin nhóm
 
-- Tên nhóm (mã nhóm): 03181
+- Tên nhóm: 03181
 - Lớp / Level: L2
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `https://github.com/TranDHoa/K5-L2-DAY27-03181-FusionAudit.git`
+- Số thành viên: 2
+- Nhánh thực hiện: A — Kiểm định bằng bộ QC có sẵn và lựa chọn ngưỡng dựa trên dữ liệu.
+- Repository: https://github.com/TranDHoa/K5-L2-DAY27-03181-FusionAudit.git
 
-## Thành viên
-
-Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+## 2. Thành viên và phân công
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
-| --: | ------ | ---- | ----- | ------- | ------- |
-| 1 | Trần Đức Hòa | 2A202603181 | hoa06090204@gmail.com | P1 | Trưởng guideline kiêm người chạy lệnh: phân tích Track Health, chốt thresholds.yaml, chạy QC tự động, xác minh sequence 01–02, khóa ngưỡng và chạy Holdout, tích hợp kết quả GitHub. |
-| 2 | Vũ Thị Thu Huyền | 2A202603115 | 26ai.huyenvtt@vinuni.edu.vn | P2 | Trưởng nhật ký kiêm trưởng QC: xác minh sequence 03–04, quản lý audit_log.csv và ngân sách 30 lượt mở ảnh, phân tích nguyên nhân lỗi, xác minh Holdout, hoàn thiện qc6.csv và decision.md. |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | Trần Đức Hòa | 2A202603181 | hoa06090204@gmail.com | P1 | Trưởng guideline kiêm Technical Lead: chuẩn bị dữ liệu, phân tích Track Health, lựa chọn ngưỡng, chạy QC tự động, xác minh Sequence 01–02 và 05, khóa ngưỡng, tích hợp kết quả. |
+| 2 | Vũ Thị Thu Huyền | 2A202603115 | 26ai.huyenvtt@vinuni.edu.vn | P2 | Trưởng nhật ký kiêm QC Lead: xác minh Sequence 03–04, quản lý nhật ký, phân tích nguyên nhân lỗi, tổng hợp QC6 và quyết định bàn giao. |
 
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+## 3. Phân chia dữ liệu
 
-Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+| Sequence | Phụ trách | Nội dung kiểm định |
+| --- | --- | --- |
+| 01 | P1 | Calibration và Size Drift |
+| 02 | P1 | Kiểm tra âm tính, nghi vấn Cuboid Overlap |
+| 03 | P2 | Synchronization, Yaw Flip và ID Swap |
+| 04 | P2 | Size Implausible và Ghost Box |
+| 05 — Holdout | P1 | Calibration và ID Swap |
 
-## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
+Hai thành viên thực hiện kiểm định trên các máy CVAT riêng, phối hợp thông qua repository chung. Nhật ký được tổng hợp vào `ket-qua/audit_log.csv`.
 
-- Xe đỗ track: 
-- Xe chạy track: 
-- Nhân chứng đang bất đồng (nếu có): 
+Ngân sách kiểm định: tối đa 30 lượt mở ảnh toàn nhóm, 10 lượt mỗi sequence và 3 lượt mỗi track.
 
-## Cá nhân
+## 4. Ghi nhận T1 · Ba nhân chứng
 
-Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng:
+Sequence 01, frame 0:
 
-```text
-report/team/MSSV_HoTen.md
-```
+- Xe đỗ track: Chưa ghi nhận ID cụ thể tại frame 0.
+- Xe chạy track: Chưa ghi nhận ID cụ thể tại frame 0.
+- Nhân chứng đang bất đồng: Chưa ghi nhận tại frame 0.
 
-Ví dụ: `report/team/2A20260001_NguyenVanAn.md`.
+Qua quá trình kiểm định tiếp theo, nhóm phát hiện:
+
+- Camera cam03 bắt đầu lệch hình chiếu từ frame 8; QC ghi nhận độ lệch 1.10°.
+- Cuboid Track 3 tăng kích thước bất thường từ frame 10; QC ghi nhận mức tăng 25%.
+
+Nhóm đối chiếu ba nguồn bằng chứng gồm ảnh camera, point cloud LiDAR và cuboid 3D để xác định họ lỗi và nguyên nhân.
+
+## 5. Quy trình thực hiện
+
+1. Chuẩn bị dữ liệu và tạo task CVAT.
+2. Phân tích Track Health và lựa chọn threshold.
+3. Chạy QC tự động trên Sequence 01–04.
+4. Xác minh cờ lỗi và ghi nhật ký.
+5. Khóa threshold bằng tag `lock-d27`.
+6. Chạy Holdout Validation trên Sequence 05.
+7. Phân tích nguyên nhân gốc, hoàn thiện QC6 và quyết định bàn giao.
+
+## 6. Kết quả tổng quan
+
+| Chỉ số | Kết quả |
+| --- | ---: |
+| Sequence thực hành | 4 |
+| Sequence Holdout | 1 |
+| Track trong tập thực hành | 41 |
+| Cờ QC Practice | 8 |
+| Cờ QC Holdout | 3 |
+| Tổng số cờ | 11 |
+| Precision Practice theo flags | 8/8 |
+| Precision Holdout | 3/3 |
+
+Kết quả Precision được tính trên các cờ đã đánh dấu xác nhận. Nhật ký và bằng chứng định lượng cần được đối chiếu đầy đủ, đặc biệt đối với lỗi Synchronization.
+
+## 7. Báo cáo cá nhân
+
+- `report/team/2A202603181_TranDucHoa.md`
+- `report/team/2A202603115_VuThiThuHuyen.md`
+
+Báo cáo tổng hợp nhóm:
+
+- `report/team/group_report.md`
