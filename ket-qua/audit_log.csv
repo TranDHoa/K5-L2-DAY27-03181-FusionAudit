@@ -1,1 +1,17 @@
-seq,frame,track_id,cam,reviewer,reason,finding
+﻿seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,5,2,cam01,P2,Review hướng cuboid của track ID 2 tại frame 5 để làm mốc so sánh yaw với frame 6.,Hướng cuboid đúng; các frame trước đó của ID 2 nhất quán với frame 5.
+sequence_03,5,2,cam03,P2,Review hướng cuboid của track ID 2 tại frame 5 để làm mốc so sánh yaw với frame 6.,Hướng cuboid đúng; các frame trước đó của ID 2 nhất quán với frame 5.
+sequence_03,6,2,cam01,P2,Kiểm tra thay đổi hướng cuboid của track ID 2 so với frame 5.,Frame 6 đảo hướng đột ngột so với các frame 1-5; nghi vấn yaw flip.
+sequence_03,6,2,cam03,P2,Kiểm tra thay đổi hướng cuboid của track ID 2 so với frame 5.,Frame 6 đảo hướng đột ngột so với các frame 1-5; nghi vấn yaw flip.
+sequence_03,11,4,cam01,P2,Kiểm tra vị trí và sự hiện diện của track ID 4 trên camera tại frame 11.,Không thấy xe tương ứng trên ảnh; cuboid 3D không khớp với vật thể quan sát được.
+sequence_03,11,4,cam03,P2,Kiểm tra vị trí và sự hiện diện của track ID 4 trên camera tại frame 11.,Không thấy xe tương ứng trên ảnh; cuboid 3D không khớp với vật thể quan sát được.
+sequence_03,12,4,cam03,P2,Đối chiếu track ID 4 tại frame 12 với frame 11 và track ID 6.,Quan sát cho thấy có hiện tượng đổi ID giữa ID 4 và ID 6; chuyển động bất thường.
+sequence_03,11,6,cam03,P2,Kiểm tra khả năng đối chiếu track ID 6 với camera tại frame 11.,Không có dữ liệu camera để xác nhận vật thể; cuboid không khớp được với ảnh.
+sequence_03,12,6,cam01,P2,Đối chiếu track ID 6 tại frame 12 với frame 11 và track ID 4.,"Không còn cùng chiếc xe với frame 11; chuyển động bất thường, phù hợp hiện tượng đổi ID giữa ID 4 và ID 6."
+sequence_03,12,6,cam03,P2,Đối chiếu track ID 6 tại frame 12 với frame 11 và track ID 4.,"Không còn cùng chiếc xe với frame 11; chuyển động bất thường, phù hợp hiện tượng đổi ID giữa ID 4 và ID 6."
+sequence_04,10,5,cam01,P2,Kiểm tra kích thước cuboid của track ID 5 tại frame 10.,Chiều dài cuboid quá lớn; chiều rộng và chiều cao bình thường.
+sequence_04,10,5,cam05,P2,Kiểm tra kích thước cuboid của track ID 5 tại frame 10.,Chiều dài cuboid quá lớn; chiều rộng và chiều cao bình thường.
+sequence_04,4,90,cam01,P2,Kiểm tra điểm LiDAR và vật thể thật bên trong cuboid track ID 90 tại frame 4.,Không có điểm LiDAR bên trong và không thấy vật thể; cuboid bao quanh vùng trống.
+sequence_04,4,90,cam05,P2,Kiểm tra điểm LiDAR và vật thể thật bên trong cuboid track ID 90 tại frame 4.,Không có điểm LiDAR bên trong và không thấy vật thể; cuboid bao quanh vùng trống.
+sequence_04,8,90,cam01,P2,Kiểm tra lại hỗ trợ LiDAR và vật thể của track ID 90 tại frame 8.,Không có vật thể thật hoặc điểm LiDAR; tình trạng tương tự frame 4.
+sequence_04,8,90,cam05,P2,Kiểm tra lại hỗ trợ LiDAR và vật thể của track ID 90 tại frame 8.,Không có vật thể thật hoặc điểm LiDAR; tình trạng tương tự frame 4.
