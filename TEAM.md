@@ -31,18 +31,14 @@ Ngân sách kiểm định: tối đa 30 lượt mở ảnh toàn nhóm, 10 lư�
 
 ## 4. Ghi nhận T1 · Ba nhân chứng
 
-Sequence 01, frame 0:
-
-- Xe đỗ track: Chưa ghi nhận ID cụ thể tại frame 0.
-- Xe chạy track: Chưa ghi nhận ID cụ thể tại frame 0.
-- Nhân chứng đang bất đồng: Chưa ghi nhận tại frame 0.
-
+Sequence 01, frame 0, camera cam03:
+- Xe đỗ: Track 2, vận tốc trung vị 0.57 m/s, độ lệch hình chiếu 1.07 px.
+- Xe chạy: Track 7, vận tốc trung vị 13.05 m/s, độ lệch hình chiếu 2.95 px.
+- Nhân chứng đang bất đồng: Chưa phát hiện bất đồng đáng kể giữa hình chiếu cuboid và detection 2D tại frame 0. Cần đối chiếu LiDAR trực quan để xác nhận đầy đủ ba nguồn.
 Qua quá trình kiểm định tiếp theo, nhóm phát hiện:
-
-- Camera cam03 bắt đầu lệch hình chiếu từ frame 8; QC ghi nhận độ lệch 1.10°.
-- Cuboid Track 3 tăng kích thước bất thường từ frame 10; QC ghi nhận mức tăng 25%.
-
-Nhóm đối chiếu ba nguồn bằng chứng gồm ảnh camera, point cloud LiDAR và cuboid 3D để xác định họ lỗi và nguyên nhân.
+- Camera cam03 bắt đầu lệch hình chiếu từ frame 8; QC ghi nhận độ lệch 1.10°, vượt ngưỡng 0.5°. Nguyên nhân: SNS.
+- Cuboid Track 3 tăng kích thước bất thường từ frame 10; QC ghi nhận mức tăng 25%. Nguyên nhân: LBL.
+Nhóm đối chiếu ba nguồn bằng chứng gồm ảnh camera, point cloud LiDAR và cuboid 3D để xác định họ lỗi và nguyên nhân gốc.
 
 ## 5. Quy trình thực hiện
 
