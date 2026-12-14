@@ -1,0 +1,23 @@
+# Day 27 - Fusion Audit - Nhom 03181
+# Nguong ban dau dua tren 41 track cua sequence 01-04.
+
+calib_deg: 0.5 # Tieu chi lo bat buoc, khong doi.
+
+calib_min_frames: 3 # lý do: Giam nhieu frame le. Cac track thuong co 20 frame; can kiem chung chuoi residual.
+
+moving_px: 6.0 # lý do: Residual trung vi cua da so track <= 4.8 px; track 10 seq03 dat 6.6 px. Can kiem chung chenh lech moving-static theo camera.
+
+moving_speed_ms: 1.0 # lý do: 25 track co toc do 0-0.75 m/s; 16 track co toc do 6.77-13.36 m/s. Nguong 1.0 tach ro hai nhom.
+
+size_cv: 0.05 # lý do: 38/41 track CV=0; hai track CV=0.0208 va 0.021; seq01 track3 CV=0.1111.
+
+yaw_jump_deg: 120 # lý do: 40/41 track co yaw jump 0 do; seq03 track2 nhay 180 do.
+
+v_max_car_ms: 50 # lý do: Toc do trung vi lon nhat 13.36 m/s. Giu moc 50 m/s de tim buoc nhay bat thuong, can kiem tra toc do lien frame.
+
+no_support_frames: 3 # lý do: Giam nhieu ngan han; seq04 track90 ton tai 8 frame va khong co residual, can kiem tra diem LiDAR.
+
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
